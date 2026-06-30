@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: campaignos-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campaignos
+      POSTGRES_PASSWORD: campaignos
+      POSTGRES_DB: campaignos
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
